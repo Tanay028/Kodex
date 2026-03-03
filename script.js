@@ -52,11 +52,11 @@ printData()
 form.addEventListener('submit', function (e) {
     e.preventDefault()
     var addCoffee = {
-        coffeeImage: form.childNodes[1].value,
-        coffeeName: form.childNodes[3].value,
-        ingredients: form.childNodes[5].value,
-        description: form.childNodes[7].value,
-        price: form.childNodes[9].value,
+        coffeeImage:form.imgUrl.value,
+        coffeeName:form.coffeeName.value,
+        ingredients:form.ingredients.value,
+        description:form.description.value,
+        price:form.price.value,
     }
     document.querySelectorAll('form input').forEach(function (elem) {
         elem.value = ''
@@ -78,11 +78,11 @@ allData.addEventListener('click', function (dets) {
     if (dets.target.className && dets.target.innerHTML == 'Edit') {
         editIndex = Number(dets.target.className)
         var item = inventory[editIndex]
-        form.childNodes[1].value = item.coffeeImage
-        form.childNodes[3].value = item.coffeeName
-        form.childNodes[5].value = item.ingredients
-        form.childNodes[7].value = item.description
-        form.childNodes[9].value = item.price
+        form.imgUrl.value = item.coffeeImage
+        form.coffeeName.value = item.coffeeName
+        form.ingredients.value = item.ingredients
+        form.description.value = item.description
+        form.price.value = item.price
 
     }
     printData()
